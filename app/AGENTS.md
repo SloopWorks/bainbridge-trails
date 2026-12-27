@@ -133,7 +133,7 @@ adb -s emulator-5554 logcat -b crash -d   # must be empty
 
 ## CI
 
-`.github/workflows/ci.yml` runs on pushes to `main` and on PRs: `android` (unit tests + both flavours' debug builds with
+`.github/workflows/ci.yml` runs on pushes to `main` and on PRs: `android` (unit tests + both flavours' debug and unsigned release builds with
 `-PdebugDrawer=off`), `backend` (`npm ci`, `npm test`, `tsc --noEmit`), `ios` (simulator framework link +
 unsigned `xcodebuild` simulator build). CI has no map data: `data/dist/` and the synced Compose resources are
 gitignored and the pipeline (uv + tippecanoe) is too heavy to run there, so the app builds without them and the
