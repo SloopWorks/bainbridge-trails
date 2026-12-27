@@ -28,7 +28,8 @@ dev sign-in against a local backend.
 
 ### Run it
 
-From the repository root, sync the assets for your goal and build the corresponding app.
+All three builds below use map assets generated in `data/dist/`. Git omits those assets.
+Once you have them, run the sync and build commands for your goal from the repository root.
 
 ```sh
 # Android Trails
