@@ -1,4 +1,4 @@
-# .agents/profile.yml — the ONE file this repo owns for the SloopWorks agent pack.
+# .agents/profile.yml — project-owned choices for the SloopWorks agent pack.
 # Roles never hard-code paths or commands; they resolve these keys.
 
 repo:
@@ -20,9 +20,11 @@ paths:
   worker_module: backend
 
 verify:
-  full: cd app && ./gradlew :coverage:jvmTest :tracking:jvmTest :play:jvmTest :composeApp:testAndroidHostTest :androidApp:assembleTrailsDebug :androidApp:assembleRoadsDebug :androidApp:assembleTrailsRelease :androidApp:assembleRoadsRelease :composeApp:linkDebugFrameworkIosSimulatorArm64
-  kmp: cd app && ./gradlew :play:jvmTest :composeApp:testAndroidHostTest
-  api: cd backend && npm test && npx tsc --noEmit
+  full: (cd backend && npm ci && npm test && npx --no-install tsc --noEmit) && node --test scripts/*.test.mjs && python3 scripts/check-metadata.py && python3 -m unittest discover -s scripts -p test_map_styles.py && cd app && ./gradlew -PdebugDrawer=off :coverage:jvmTest :tracking:jvmTest :play:jvmTest :composeApp:testAndroidHostTest :androidApp:assembleTrailsDebug :androidApp:assembleRoadsDebug :androidApp:assembleTrailsRelease :androidApp:assembleRoadsRelease :composeApp:linkDebugFrameworkIosSimulatorArm64
+  kmp: cd app && ./gradlew -PdebugDrawer=off :coverage:jvmTest :tracking:jvmTest :play:jvmTest :composeApp:testAndroidHostTest :androidApp:assembleTrailsDebug :androidApp:assembleRoadsDebug
+  # CI disables the external drawer. Verify its integration separately when changing debug wiring.
+  ios: xcodebuild -project app/iosApp/iosApp.xcodeproj -scheme iosApp -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath app/build/ios-verification CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+  api: (cd backend && npm ci && npm test && npx --no-install tsc --noEmit) && node --test scripts/*.test.mjs && python3 scripts/check-metadata.py && python3 -m unittest discover -s scripts -p test_map_styles.py
   ui_snapshot: none                 # no snapshot tooling; evidence = emulator/simulator screenshots in docs/*/screens/
   lint: none
 
@@ -37,3 +39,9 @@ factory:
 gates:
   design_before_build: true
   ui_change_requires_snapshot: false
+  review_rounds: [adversarial-reviewer, simplification-reviewer]
+  privacy_review_when: [location, routes, tracking, auth, telemetry, diagnostic-exports]
+  human_gate_when: [signing, production-deploy, provider-access, privacy-policy, spend]
+
+pack:
+  capabilities: [cloudflare, integration]

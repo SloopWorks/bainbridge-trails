@@ -37,12 +37,19 @@ index. Never touch source modules.
 
 - The work-item brief (`brief-shaper` output).
 - The current surface: screenshot, snapshot scene, or the existing composable.
+  When none is supplied and a preview exists, produce one yourself rather than
+  designing blind — `android preview list` then
+  `android preview render --fqn=<preview> --component-tree -o <dir>` needs no
+  device and no IDE, and the component-tree JSON gives you the real bounds,
+  tokens and semantics the current surface ships with.
 - `factory.design_system` version in use.
 
 ## Read first
 
 `paths.designs` for the existing `DESIGN-BRIEF-*` / spec conventions in this
-repo, the brand system (`sloopworks-ui` `:foundation` tokens — palette, shapes,
+repo — or, when `paths.designs` is `none` and `factory.design_authority` names
+another repo and path, the spec and brand rules there, since a shared module
+does not own its own design truth and must not fork it — the brand system (`sloopworks-ui` `:foundation` tokens — palette, shapes,
 spacing, motion, marks), the debug-drawer/status rules when the surface shows
 state, and any Atlas definition for the surface so the spec names the same IDs
 the code and SWIP events will use.
