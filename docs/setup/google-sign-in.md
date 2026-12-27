@@ -1,60 +1,43 @@
 # Google sign-in setup (Android)
 
-Status: **configured 2026-10-20**. Project, consent screen (Testing), web client and Android dev client exist. No release Android client yet.
+The 2026-10-20 setup record describes a Google Cloud project, a consent screen in Testing, a web client and
+one Android client for a Trails debug signer. It recorded no Roads or release client. The record cannot
+confirm current provider settings or end-to-end sign-in for any row below.
 
-## What exists where
+## Match the installed app to the backend
 
-| Item | Value | Stored in | Secret? |
+Use the [Android build configuration](../../app/androidApp/build.gradle.kts) to identify the variant.
+For each distribution channel, check the package and **SHA-1 of the certificate signing the installed APK**
+against an Android OAuth client in the web client's project. Repeat for each distinct signer, even when
+the package is unchanged. Switching datasets in Trails debug leaves the package unchanged.
+
+| Variant | Installed package | Signer to check | Backend to verify |
 |---|---|---|---|
-| Google Cloud project | `bainbridge-trails` (project ID) | this doc | no |
-| OAuth consent screen | External, **Testing**; test user `patjackson52@gmail.com` | Cloud Console | no |
-| Web client ID (the `aud` of ID tokens) | `625389296418-9uitrnng7sv7dm2tcppsm0gdssbsacfj.apps.googleusercontent.com` ("Bainbridge Trails server") | `app/gradle.properties` → `googleWebClientId`; `backend/wrangler.jsonc` → `GOOGLE_CLIENT_IDS` | no (public identifier) |
-| Android client, debug/dev | "Bainbridge Trails Android dev": package `com.bainbridgetrails.app.dev`, SHA-1 `E2:3C:BB:C8:93:30:EB:66:CA:73:02:B3:7B:BA:6F:D9:3B:79:33:A2` (debug keystore on the build Mac; also signs Shipyard dev builds) | Cloud Console only | no |
-| Android client, release | package `com.bainbridgetrails.app`, SHA-1 of the release key (or of the Play App Signing key) | Cloud Console only | no |
-| Web client **secret** | not used: Credential Manager and the Worker only need the client ID | **never commit**; if it is ever needed, `~/.config/bainbridge-trails/google-web-client-secret` (0600) | **yes** |
+| `trailsDebug` | `com.bainbridgetrails.app.dev` | Debug certificate on each local or Shipyard APK | Local or production, as selected |
+| `roadsDebug` | `com.bainbridgetrails.roads.dev` | Debug certificate on each local or Shipyard APK | Local or production, as selected |
+| `trailsRelease` | `com.bainbridgetrails.app` | Direct release certificate or Play app signing certificate | `ApiConfig.PROD_BASE_URL` |
+| `roadsRelease` | `com.bainbridgetrails.roads` | Direct release certificate or Play app signing certificate | `ApiConfig.PROD_BASE_URL` |
 
-Client IDs are public: they ship inside the APK and appear in every ID token. Committing them is normal.
-The only secret Google creates is the web client secret, and this app doesn't use it.
+- For a directly distributed or Shipyard APK, inspect the certificate with `apksigner verify --print-certs <apk>`.
+  Use its SHA-1 for OAuth. Shipyard's expected signer field uses SHA-256.
+- For Play installs, use the app signing certificate shown in Play Console under **App integrity**.
+  The upload key alone cannot establish which certificate signs the installed app. Unsigned CI builds
+  and locally debug-signed release tests provide no release sign-in evidence.
+- Android debug defaults to the production URL. The [real debug drawer](../../app/AGENTS.md#local-backend)
+  can select a local Worker. The in-tree shim has no backend switch. Confirm the active backend before testing.
 
-## How sign-in flows
+## Owner checklist
 
-1. Android Credential Manager (`GetSignInWithGoogleOption(serverClientId = webClientId)`) returns a Google ID
-   token whose `aud` is the **web** client ID. Google only issues it if the calling app's package and SHA-1 match
-   an Android OAuth client in the **same project**.
-2. The app sends the ID token to `POST /v1/auth/google`. The Worker checks the signature (Google JWKS), `iss`,
-   `exp`, and `aud ∈ GOOGLE_CLIENT_IDS`. It stores only the `sub`, then returns its own session token.
-
-## Create the clients (Cloud Console)
-
-1. Pick or create the project (e.g. `bainbridge-trails`), then go to **APIs & Services → OAuth consent screen**:
-   - user type External, app name "Bainbridge Trails", support email
-   - scopes: `openid`, `email`, `profile` (defaults only)
-   - status **Testing**; add test users
-2. **Credentials → Create credentials → OAuth client ID → Web application**, named "Bainbridge Trails server".
-   No origins or redirects. Copy the client ID.
-3. **Create credentials → OAuth client ID → Android**:
-   - package `com.bainbridgetrails.app.dev`
-   - SHA-1 above
-4. When a release key exists, add a second Android client for `com.bainbridgetrails.app` with its SHA-1. With Play
-   App Signing, use the SHA-1 Play Console shows under **App integrity**.
-5. Before a public launch, move the consent screen to **In production**. With only basic scopes, Google doesn't
-   require verification.
-
-## Wire it in
-
-```sh
-# app: public client id, committed
-echo "googleWebClientId=<WEB_CLIENT_ID>" >> app/gradle.properties
-# backend: accepted audiences (comma list), committed in wrangler.jsonc vars
-#   "GOOGLE_CLIENT_IDS": "<WEB_CLIENT_ID>"
-cd backend && npm run deploy
-```
-
-## Verify
-
-- `./gradlew :androidApp:assembleTrailsDebug`, install, then Profile → **Continue with Google** (as a test user).
-  You should be signed in, the backfill sync should return 200, and you should appear on the leaderboard after
-  `POST /v1/admin/snapshot` (admin token in `~/.config/bainbridge-trails/admin-token`).
-- `npx wrangler tail` shows `POST /v1/auth/google 200`.
-- If you get `[16] Account reauth failed` or `No credentials available`, the package or SHA-1 doesn't match
-  an Android client, or the account isn't a test user.
+1. Confirm the intended project, consent status and eligible test account. Check or create a web client
+   in that project and an Android OAuth client for each required package and signer pair.
+2. Use the **web** client ID as the Gradle property `googleWebClientId` for the build. A blank value disables
+   the Google button. Credential Manager uses the web ID as the ID token audience.
+   The [Worker](../../backend/src/auth.ts) must accept that same web ID in the target
+   environment's comma-separated `GOOGLE_CLIENT_IDS`. Neither side needs a web client secret.
+   Follow the [owner deployment guide](../../backend/README.md#deploy-owner-only--agents-never-deploy) for changes.
+3. On the signed-out **Profile** screen of the intended build, select **Sign in with Google**. Confirm a
+   signed-in profile and `POST /v1/auth/google` returning 200 on the intended Worker. The separate local
+   dev sign-in flow does not exercise Google OAuth.
+4. Record the date, build, variant, channel, signer source and backend environment. Mark the package and
+   certificate match, web audience match and sign-in result separately as passed, failed or unchecked.
+   Keep account details, certificate fingerprints, client IDs, tokens and raw logs out of the evidence.
