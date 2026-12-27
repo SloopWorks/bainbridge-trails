@@ -35,7 +35,7 @@ the package is unchanged. Switching datasets in Trails debug leaves the package 
    The [Worker](../../backend/src/auth.ts) must accept that same web ID in the target
    environment's comma-separated `GOOGLE_CLIENT_IDS`. Neither side needs a web client secret.
    Follow the [owner deployment guide](../../backend/README.md#deploy-owner-only--agents-never-deploy) for changes.
-3. On the signed-out **Profile** screen of the intended build, select **Sign in with Google**. Confirm a
+3. On the signed-out **Account** screen of the intended build, select **Sign in with Google**. Confirm a
    signed-in profile and `POST /v1/auth/google` returning 200 on the intended Worker. The separate local
    dev sign-in flow does not exercise Google OAuth.
 4. Record the date, build, variant, channel, signer source and backend environment. Mark the package and
