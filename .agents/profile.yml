@@ -20,7 +20,8 @@ paths:
   worker_module: backend
 
 verify:
-  full: (cd backend && npm ci && npm test && npx --no-install tsc --noEmit) && node --test scripts/*.test.mjs && python3 scripts/check-metadata.py && python3 -m unittest discover -s scripts -p test_map_styles.py && cd app && ./gradlew -PdebugDrawer=off :coverage:jvmTest :tracking:jvmTest :play:jvmTest :composeApp:testAndroidHostTest :androidApp:assembleTrailsDebug :androidApp:assembleRoadsDebug :androidApp:assembleTrailsRelease :androidApp:assembleRoadsRelease :composeApp:linkDebugFrameworkIosSimulatorArm64
+  # Full handback also builds the unsigned simulator host, on macOS with Xcode.
+  full: (cd backend && npm ci && npm test && npx --no-install tsc --noEmit) && node --test scripts/*.test.mjs && python3 scripts/check-metadata.py && python3 -m unittest discover -s scripts -p test_map_styles.py && (cd app && ./gradlew -PdebugDrawer=off -PBT_RELEASE_STORE_FILE= -PreleaseSignWithDebugKey=false :coverage:jvmTest :tracking:jvmTest :play:jvmTest :composeApp:testAndroidHostTest :androidApp:assembleTrailsDebug :androidApp:assembleRoadsDebug :androidApp:assembleTrailsRelease :androidApp:assembleRoadsRelease :composeApp:linkDebugFrameworkIosSimulatorArm64) && xcodebuild -project app/iosApp/iosApp.xcodeproj -scheme iosApp -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath app/build/ios-verification CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
   kmp: cd app && ./gradlew -PdebugDrawer=off :coverage:jvmTest :tracking:jvmTest :play:jvmTest :composeApp:testAndroidHostTest :androidApp:assembleTrailsDebug :androidApp:assembleRoadsDebug
   # CI disables the external drawer. Verify its integration separately when changing debug wiring.
   ios: xcodebuild -project app/iosApp/iosApp.xcodeproj -scheme iosApp -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath app/build/ios-verification CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build

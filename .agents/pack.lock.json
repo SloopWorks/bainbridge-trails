@@ -1,5 +1,5 @@
 {
-  "digest": "675c9c00fe2e46ea3a119ffc525cd73fbeab756999a0e575c8e31125548db51b",
+  "digest": "278543832aa02d62fefae2dc02aade6fb3bf256e82408d4e66791aa37f11b330",
   "files": {
     ".agents/PACK_VERSION": "sha256:1fe3cebac5cbc0899f588517254e32b69109a2115d275288834a34d903e487d7",
     ".agents/check_pack.py": "sha256:14aee85f8c1598c9304ea16ba8802db9f3e3fd16f02d74b45e88ed997c8cb49f",
@@ -57,7 +57,7 @@
   },
   "kind": "app",
   "options": {},
-  "profile": "a20873ea7cdca25b1e5e8e19158a6053036c9c2465388cae0f356caa8e6040e4",
+  "profile": "c47aff638a38baf8700cb560cf6b935dec21599a4eca43ba35f0609fdcda4225",
   "required": [
     "adversarial-reviewer",
     "api-verifier",
