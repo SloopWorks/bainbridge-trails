@@ -1,11 +1,11 @@
 {
-  "digest": "278543832aa02d62fefae2dc02aade6fb3bf256e82408d4e66791aa37f11b330",
+  "digest": "1ea9a3cb479229f62e68cbc64a5c2499170198eb1aa4806389291109b3d1257e",
   "files": {
-    ".agents/PACK_VERSION": "sha256:1fe3cebac5cbc0899f588517254e32b69109a2115d275288834a34d903e487d7",
+    ".agents/PACK_VERSION": "sha256:3413130c93c67d46bc4668febb22d418fdede2f1a82bb40a1089ba3bb5e857b3",
     ".agents/check_pack.py": "sha256:14aee85f8c1598c9304ea16ba8802db9f3e3fd16f02d74b45e88ed997c8cb49f",
     ".agents/roles/adversarial-reviewer.md": "sha256:1c544ec033e60691d355f33336fb801ef7867b1f4cc467507fe883b31282a137",
     ".agents/roles/api-verifier.md": "sha256:478522463b89815559cf5a24b6b9fc3242be18663db4bf8786e25ec05823ff47",
-    ".agents/roles/brief-shaper.md": "sha256:ef7a32087b838dedcf711ad09703df7428ea698230745c46855552a8df927270",
+    ".agents/roles/brief-shaper.md": "sha256:c966f1eacd889159713ca48b12c3592be55d65d5979ac0565cf6326290ac5b1d",
     ".agents/roles/ci-doctor.md": "sha256:bbb648fa77745c61ad613c33ad2ecc57c0f3603ee25d9f26c36a486310532288",
     ".agents/roles/cloudflare-implementer.md": "sha256:4c07b66a82baf14f3c367778740317426b7d1471db4cb9dcfdc59dcf115c0617",
     ".agents/roles/compose-ui-reviewer.md": "sha256:d6005b964d9e40c1db1017afd8b242de6d450c05e1f68b2107c14bceed15de9c",
@@ -16,14 +16,14 @@
     ".agents/roles/plan-author.md": "sha256:f5c25482b693df83b286adb50323dead035b8111627c424ca2dd6166c3699a0d",
     ".agents/roles/platform-integration-reviewer.md": "sha256:e5b3b60a2b893827a608ce3525d4afa173577b5a29caa16c4b0842256f95fc6e",
     ".agents/roles/privacy-security-reviewer.md": "sha256:3d2665a1c241e624d2faf4a1fdac64405930274e930ec53176964e346bda7826",
-    ".agents/roles/release-shepherd.md": "sha256:7d203b1ad33a703b77f6aa22bda065fa25f58724b1a2cfb45d5b0f4001a033c8",
+    ".agents/roles/release-shepherd.md": "sha256:a14bf102d273d0e636380ffd0c97bf75fd751df29b624de0fc9677f839851e48",
     ".agents/roles/simplification-reviewer.md": "sha256:f060886dd48f760840598f4477975e6122376f7e8bcd13a750a6357bd46fd625",
-    ".agents/roles/swip-instrumenter.md": "sha256:37439e302232f6499115be2b61c3687630f405c57ce9d801640e3bc807c2a3ad",
+    ".agents/roles/swip-instrumenter.md": "sha256:ec38d460a0a1e69821c8d76b92682c9d04f2cf34a97eca3abba517019517a54a",
     ".agents/skills/two-round-review/SKILL.md": "sha256:d839e55a7393b8f14bf90832d758e2d26ba53eef88baa105ef3c37d4cd8db39e",
     ".agents/skills/two-round-review/agents/openai.yaml": "sha256:2fd9c6a023fd0b4cc8dfa485a89f682f8e72455de1e306139047cbdc1b421d03",
     ".claude/agents/adversarial-reviewer.md": "sha256:5a1513fa0a2c320fca759cacf1c9e968a85b7d99af9c0084729fc9726acd5d31",
     ".claude/agents/api-verifier.md": "sha256:0819948af954c0c1292d16bcc44ebdcf1b991f517bec8c2f1457932647b2843f",
-    ".claude/agents/brief-shaper.md": "sha256:60a3a0e2d8a195ddd98a4b99de64b85032f8dc3bf768f13dd6778aaa5718bb36",
+    ".claude/agents/brief-shaper.md": "sha256:2df86ec26830186f9a5121197cccd72592f29fe0cfa67a33fc74ece100a7b00d",
     ".claude/agents/ci-doctor.md": "sha256:0c1103e53a4db3ff2aa1504696eabe9fdd329647da70ee73b6d8e0145c92c6d1",
     ".claude/agents/cloudflare-implementer.md": "sha256:ce201b3abf198948dd2139297a40573d059abc1d2617c0fd959c504bf43c122f",
     ".claude/agents/compose-ui-reviewer.md": "sha256:0c2fb690ec2b9b6ea8ee1908c0545fa6e76906017b931aebf542196c8f49575a",
@@ -34,13 +34,13 @@
     ".claude/agents/plan-author.md": "sha256:66b46aa004c54600843d387134d80931f2cb9145b3adbe4f381202dc62490d7c",
     ".claude/agents/platform-integration-reviewer.md": "sha256:0f99ae6be0ebfddb33ff7aa76c896f5881d5c08b0fe4c87a8db6b501d7493043",
     ".claude/agents/privacy-security-reviewer.md": "sha256:2b922e8ec0bbe75be05ac2f5fd63a172212e32ef023467dc9af25d98a8422059",
-    ".claude/agents/release-shepherd.md": "sha256:473a4eb13cf595ff38205dd184fd68ab32711e460c2063ff37160c9c5676d9b7",
+    ".claude/agents/release-shepherd.md": "sha256:50a4dea8edcd418d6c6ded58363196fb65441f8738d6d6706d99fd77b9a8c059",
     ".claude/agents/simplification-reviewer.md": "sha256:0ed0e5fdf9c7bbcf07ef189d102d6060b6ed7781ebd622d7fdf573fc360e11a5",
-    ".claude/agents/swip-instrumenter.md": "sha256:6d5b01f4bf8d3e0493b9640df8388b77c5d762142dd9240e0f3d3fb2e5f81de4",
+    ".claude/agents/swip-instrumenter.md": "sha256:066266a464637aa622a2adef58fac43af6d05d6448a10e172fbeaae894751a61",
     ".claude/skills/two-round-review": "sha256:e77baf67ba446c72e09e1e4e06f5365d8f7a151d63f308ef73d6d1796fd8ad24",
     ".codex/agents/adversarial-reviewer.toml": "sha256:57f6be0c24592984a9af815f510ed846f5064b4f00ae252dee07d4d1459fe733",
     ".codex/agents/api-verifier.toml": "sha256:9f3aed13d0d136fa88c83cca888e4c955ca1e04c51b1e8d31566c1f8a7dea201",
-    ".codex/agents/brief-shaper.toml": "sha256:0f4d2f8c8a777998c26c228b9bcad2d45bfb12938f3a10e3d0d6b470d7d9c582",
+    ".codex/agents/brief-shaper.toml": "sha256:da3c182c3dfada81d48cf455e2585c8552c5c4fd1cb906a5f68c7c708c25dcda",
     ".codex/agents/ci-doctor.toml": "sha256:d3ffc1d731de041ea1597e2e8b435ec50deecc537467375e9d45598de315338e",
     ".codex/agents/cloudflare-implementer.toml": "sha256:43302593d977f39bb6243411565d91d3363003590b910f958ac4dedce2e3f2d1",
     ".codex/agents/compose-ui-reviewer.toml": "sha256:c1e71388138c719ab463f0cb2e5efce5f89e5e60edafefc492f7085c89fe8975",
@@ -51,9 +51,9 @@
     ".codex/agents/plan-author.toml": "sha256:1ba2f2df82b85fbdd88315fd485e0f02a1b171d8cd2c8aaee0f772f7e7e2645c",
     ".codex/agents/platform-integration-reviewer.toml": "sha256:019a83fe7674118da844bdfa141e59928b655e0bb884eefcaa7c2c0e97bbc65e",
     ".codex/agents/privacy-security-reviewer.toml": "sha256:49d9649aaa679834e23ba59e22d6258d8af0e219869544489fe2a8be6a01466e",
-    ".codex/agents/release-shepherd.toml": "sha256:7abbd9b930df44dbae650d699050d8a39eb9f602330a182c32849ae2009b0031",
+    ".codex/agents/release-shepherd.toml": "sha256:619d7663eee6c49c823512d74100eaf2003fe11aca707c6fee15a248c07b2200",
     ".codex/agents/simplification-reviewer.toml": "sha256:6293b8fce29bb672bc8bedb2fc8046b47ee86e2ec3afeb5b1af231b4132d94cd",
-    ".codex/agents/swip-instrumenter.toml": "sha256:d3f1593466e1a1bea982238abfb8bc650aa333b4f0377a2e95568ba3df9094b8"
+    ".codex/agents/swip-instrumenter.toml": "sha256:df864d51d137e2f8ddc31df12183b86fd399b2253a59e311dbf18f3445d1a25c"
   },
   "kind": "app",
   "options": {},
@@ -147,10 +147,10 @@
       "grok"
     ]
   },
-  "routing": "25537fb1b6f521b4926c41a5047c4f50163bac42dbd61fea869ceb66d6453396",
+  "routing": "f4c6d4a89fd090d4bdcfdb3e071ae9dd2f772ce0e5a6666c64db703bc94e5112",
   "schema": 1,
   "skills": [
     "two-round-review"
   ],
-  "version": "1.5.0"
+  "version": "1.5.2"
 }
